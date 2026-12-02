@@ -167,7 +167,7 @@
             50% { opacity: 0.55; transform: scale(0.82); }
         }
 
-        /* ===== ЖИВАЯ ЛЕНТА (усиленная) ===== */
+        /* ===== ЖИВАЯ ЛЕНТА ===== */
         .live-feed {
             max-width: 520px;
             margin: 0 auto 36px;
@@ -206,43 +206,10 @@
             font-weight: 600;
         }
 
-        .main-image {
-            width: 100%;
-            max-width: 840px;
-            margin: 8px auto 42px;
-            border-radius: 22px;
-            overflow: hidden;
-            box-shadow: 
-                0 0 70px rgba(255, 215, 0, 0.28),
-                0 25px 80px rgba(0,0,0,0.75);
-            position: relative;
-        }
-
-        .main-image::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 22px;
-            box-shadow: inset 0 0 0 1px rgba(255,215,0,0.15);
-            pointer-events: none;
-        }
-
-        .main-image img {
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .main-image:hover img {
-            transform: scale(1.025);
-        }
-
-        /* ===== Видео-секция ===== */
+        /* ===== ВИДЕО (единственное большое изображение) ===== */
         .video-section {
             max-width: 840px;
-            margin: 0 auto 48px;
+            margin: 8px auto 42px;
         }
 
         .video-wrapper {
@@ -650,7 +617,6 @@
             .logo-text { font-size: clamp(2.2rem, 9.5vw, 3.5rem); }
             .subtitle { font-size: 1.05rem; padding: 0 4px; }
             .description { padding: 22px 18px; font-size: 0.97rem; }
-            .main-image img { height: 260px; }
             .video-wrapper video { height: 260px; }
             .btn { flex: 1 1 100%; }
             .live-status { font-size: 0.85rem; }
@@ -662,7 +628,6 @@
         }
 
         @media (max-width: 480px) {
-            .main-image img { height: 220px; }
             .video-wrapper video { height: 220px; }
             .wheel-wrapper { width: 250px; height: 250px; }
             .wheel-label span { transform: rotate(var(--r)) translateY(-88px); font-size: 0.88rem; }
@@ -686,7 +651,7 @@
             <span>Сейчас в чате активно</span>
         </div>
 
-        <!-- УСИЛЕННАЯ ЖИВАЯ ЛЕНТА -->
+        <!-- ЖИВАЯ ЛЕНТА -->
         <div class="live-feed fade-up delay-2" id="liveFeed">
             <div class="live-feed-item active"><span class="nick">Макс</span> · центр — ищу компанию на вечер</div>
             <div class="live-feed-item"><span class="nick">Аня</span> · юг — свободна сегодня</div>
@@ -706,19 +671,8 @@
             <div class="live-feed-item"><span class="nick">Вика</span> · СВАО — готова присоединиться</div>
         </div>
 
-        <div class="main-image fade-up delay-3">
-            <img src="background.jpg" 
-                 alt="Ночной город с людьми на тусовке"
-                 width="840" 
-                 height="400"
-                 fetchpriority="high"
-                 loading="eager"
-                 decoding="async"
-                 onerror="this.style.display='none'">
-        </div>
-
-        <!-- ===== Видео-блок ===== -->
-        <div class="video-section fade-up delay-4">
+        <!-- ===== ТОЛЬКО ВИДЕО (без старой картинки) ===== -->
+        <div class="video-section fade-up delay-3">
             <div class="video-wrapper">
                 <video 
                     id="promoVideo"
@@ -728,6 +682,7 @@
                     playsinline
                     preload="metadata"
                     poster="background.jpg"
+                    src="video.mp4"
                 >
                     Ваш браузер не поддерживает видео.
                 </video>
@@ -901,29 +856,13 @@
         }
     })();
 
-    // ===== Видео (загрузка через blob + защита) =====
+    // Защита видео от правого клика
     (function() {
         const video = document.getElementById('promoVideo');
         if (!video) return;
-
-        // Запрет правого клика
         video.addEventListener('contextmenu', function(e) {
             e.preventDefault();
         });
-
-        // Загрузка видео через blob (прямая ссылка не светится в HTML)
-        fetch('video.mp4')   // ← имя твоего файла (положи его рядом с index.html)
-            .then(function(response) {
-                if (!response.ok) throw new Error('Видео не найдено');
-                return response.blob();
-            })
-            .then(function(blob) {
-                video.src = URL.createObjectURL(blob);
-            })
-            .catch(function(err) {
-                console.error(err);
-                video.parentElement.innerHTML = '<p style="color:#ffd700; text-align:center; padding:40px 20px;">Видео временно недоступно</p>';
-            });
     })();
     </script>
 
