@@ -601,52 +601,113 @@
             box-shadow: 0 14px 34px rgba(0,0,0,0.45), 0 0 20px rgba(200,150,60,0.18);
         }
 
-        /* ===== Гламурная кнопка-аватарка ===== */
-        .btn-glamour {
-            display: block;
+        /* ===== Кнопки-аватарки ===== */
+        .avatar-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 36px;
+            flex-wrap: wrap;
+            margin: 34px 0 18px;
+        }
+
+        .avatar-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            width: 148px;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .avatar-btn .circle {
             width: 148px;
             height: 148px;
-            margin: 36px auto 12px;
             border-radius: 50%;
             overflow: hidden;
             position: relative;
-            text-decoration: none;
-            border: 3px solid rgba(255, 215, 0, 0.75);
-            box-shadow: 
-                0 0 28px rgba(255, 215, 0, 0.55),
-                0 12px 32px rgba(0,0,0,0.5),
-                inset 0 0 12px rgba(255, 215, 0, 0.15);
-            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .btn-glamour img {
+        .avatar-btn img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.45s ease;
+            transition: transform 0.4s ease;
         }
 
-        .btn-glamour:hover {
-            transform: translateY(-7px) scale(1.07);
+        .avatar-btn .label {
+            margin-top: 12px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: rgba(255, 245, 220, 0.9);
+            text-align: center;
+            letter-spacing: 0.3px;
+            line-height: 1.3;
+        }
+
+        /* Основной чат — без золотой обводки */
+        .avatar-btn.main .circle {
+            border: 2px solid rgba(255,255,255,0.18);
+        }
+
+        .avatar-btn.main:hover {
+            transform: translateY(-6px);
+        }
+
+        .avatar-btn.main:hover .circle {
+            box-shadow: 0 16px 36px rgba(0,0,0,0.55), 0 0 20px rgba(100,160,255,0.15);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .avatar-btn.main:hover img {
+            transform: scale(1.07);
+        }
+
+        /* Премиум — с золотой обводкой */
+        .avatar-btn.premium .circle {
+            border: 3px solid rgba(255, 215, 0, 0.75);
+            box-shadow: 
+                0 0 26px rgba(255, 215, 0, 0.5),
+                0 12px 30px rgba(0,0,0,0.5);
+        }
+
+        .avatar-btn.premium .label {
+            color: #ffd700;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+        }
+
+        .avatar-btn.premium:hover {
+            transform: translateY(-6px);
+        }
+
+        .avatar-btn.premium:hover .circle {
             border-color: #ffd700;
             box-shadow: 
-                0 0 42px rgba(255, 215, 0, 0.75),
-                0 18px 40px rgba(0,0,0,0.55),
-                inset 0 0 16px rgba(255, 215, 0, 0.2);
+                0 0 40px rgba(255, 215, 0, 0.7),
+                0 16px 36px rgba(0,0,0,0.55);
         }
 
-        .btn-glamour:hover img {
-            transform: scale(1.08);
+        .avatar-btn.premium:hover img {
+            transform: scale(1.07);
         }
 
-        .btn-glamour::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            background: linear-gradient(135deg, rgba(255,215,0,0.18) 0%, transparent 45%, transparent 55%, rgba(255,215,0,0.12) 100%);
-            pointer-events: none;
+        @media (max-width: 480px) {
+            .avatar-buttons {
+                gap: 22px;
+            }
+            .avatar-btn {
+                width: 130px;
+            }
+            .avatar-btn .circle {
+                width: 130px;
+                height: 130px;
+            }
+            .avatar-btn .label {
+                font-size: 0.85rem;
+            }
         }
 
         footer {
@@ -808,15 +869,26 @@
         </section>
 
         <div class="buttons">
-            <a href="https://t.me/+RmODa8JRsutmMmQ6" target="_blank" rel="noopener" class="btn btn-chat">🚀 Перейти в чат</a>
             <a href="https://t.me/vpisochka112_bot" target="_blank" rel="noopener" class="btn btn-bot">🤖 Наш бот</a>
             <a href="https://t.me/www_vpiski_ru" target="_blank" rel="noopener" class="btn btn-wait">⏳ Чат ожидающих</a>
         </div>
 
-        <!-- Гламурная кнопка-аватарка -->
-        <a href="https://t.me/TG_VPISKI_TG" target="_blank" rel="noopener" class="btn-glamour" title="Вписки и знакомства">
-            <img src="glamour.jpg" alt="Вписки и знакомства" width="148" height="148">
-        </a>
+        <!-- Две кнопки-аватарки -->
+        <div class="avatar-buttons">
+            <a href="https://t.me/+RmODa8JRsutmMmQ6" target="_blank" rel="noopener" class="avatar-btn main" title="Перейти в основной чат">
+                <div class="circle">
+                    <img src="chat.jpg" alt="Основной чат" width="148" height="148">
+                </div>
+                <span class="label">перейти в основной чат</span>
+            </a>
+
+            <a href="https://t.me/TG_VPISKI_TG" target="_blank" rel="noopener" class="avatar-btn premium" title="Премиум-чат">
+                <div class="circle">
+                    <img src="glamour.jpg" alt="Премиум-чат" width="148" height="148">
+                </div>
+                <span class="label">Премиум - чат</span>
+            </a>
+        </div>
     </div>
 
     <footer>© 2026 • Только для тех, кто ищет настоящие эмоции</footer>
