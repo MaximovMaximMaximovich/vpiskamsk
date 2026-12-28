@@ -601,6 +601,60 @@
             box-shadow: 0 14px 34px rgba(0,0,0,0.45), 0 0 20px rgba(200,150,60,0.18);
         }
 
+        /* ===== Гламурная кнопка ===== */
+        .btn-glamour {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            margin: 28px auto 10px;
+            padding: 20px 32px;
+            font-size: clamp(1.05rem, 3vw, 1.25rem);
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-align: center;
+            text-decoration: none;
+            color: #0a0a1f;
+            border-radius: 60px;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffd700 0%, #f5c518 25%, #e8b923 50%, #ffd700 75%, #fff3a0 100%);
+            background-size: 200% 200%;
+            box-shadow: 
+                0 0 30px rgba(255, 215, 0, 0.55),
+                0 12px 35px rgba(0,0,0,0.45),
+                inset 0 1px 0 rgba(255,255,255,0.4);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: goldShine 4s ease infinite;
+        }
+
+        @keyframes goldShine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn-glamour:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 
+                0 0 45px rgba(255, 215, 0, 0.7),
+                0 18px 40px rgba(0,0,0,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.5);
+        }
+
+        .btn-glamour::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .btn-glamour:hover::before {
+            transform: translateX(100%);
+        }
+
         footer {
             text-align: center;
             padding: 35px 15px 28px;
@@ -764,6 +818,11 @@
             <a href="https://t.me/vpisochka112_bot" target="_blank" rel="noopener" class="btn btn-bot">🤖 Наш бот</a>
             <a href="https://t.me/www_vpiski_ru" target="_blank" rel="noopener" class="btn btn-wait">⏳ Чат ожидающих</a>
         </div>
+
+        <!-- Гламурная кнопка -->
+        <a href="https://t.me/TG_VPISKI_TG" target="_blank" rel="noopener" class="btn-glamour">
+            ✨ Оставь свой след
+        </a>
     </div>
 
     <footer>© 2026 • Только для тех, кто ищет настоящие эмоции</footer>
